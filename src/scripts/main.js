@@ -2,9 +2,7 @@
 
 const firstPromise = new Promise((resolve, reject) => {
   document.addEventListener('click', (e) => {
-    if (e.clientX < window.innerWidth / 2) {
-      resolve();
-    }
+    resolve();
   });
 
   setTimeout(() => {
@@ -21,7 +19,8 @@ firstPromise.catch(() => {
 });
 
 const secondPromise = new Promise((resolve) => {
-  document.addEventListener('click', (e) => {
+  document.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
     resolve();
   });
 });
@@ -34,22 +33,25 @@ const thirdPromise = new Promise((resolve, reject) => {
   const clickTheSides = [false, false];
 
   document.addEventListener('click', (e) => {
-    if (e.clientX < window.innerWidth / 2) {
-      clickTheSides[0] = true;
-    }
-
-    if (e.clientX > window.innerWidth / 2) {
-      clickTheSides[1] = true;
-    }
+    clickTheSides[0] = true;
 
     if (clickTheSides[0] && clickTheSides[1]) {
-      reject(new Error('error'));
+      resolve();
+    }
+  });
+
+  document.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    clickTheSides[1] = true;
+
+    if (clickTheSides[0] && clickTheSides[1]) {
+      resolve();
     }
   });
 });
 
-thirdPromise.catch(() => {
-  createNotification('error', 'Third promise was resolved');
+thirdPromise.then(() => {
+  createNotification('success', 'Third promise was resolved');
 });
 
 function createNotification(notification, text) {
