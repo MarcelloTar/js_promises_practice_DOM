@@ -1,8 +1,10 @@
 'use strict';
 
 const firstPromise = new Promise((resolve, reject) => {
-  document.addEventListener('click', (e) => {
-    resolve();
+  document.addEventListener('mousedown', (e) => {
+    if (e.button === 0) {
+      resolve();
+    }
   });
 
   setTimeout(() => {
@@ -19,8 +21,7 @@ firstPromise.catch(() => {
 });
 
 const secondPromise = new Promise((resolve) => {
-  document.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
+  document.addEventListener('mousedown', (e) => {
     resolve();
   });
 });
@@ -29,20 +30,21 @@ secondPromise.then(() => {
   createNotification('success', 'Second promise was resolved');
 });
 
+secondPromise.catch(() => {
+  createNotification('error', 'Second promise was rejected');
+});
+
 const thirdPromise = new Promise((resolve, reject) => {
   const clickTheSides = [false, false];
 
-  document.addEventListener('click', (e) => {
-    clickTheSides[0] = true;
-
-    if (clickTheSides[0] && clickTheSides[1]) {
-      resolve();
+  document.addEventListener('mousedown', (e) => {
+    if (e.button === 0) {
+      clickTheSides[0] = true;
     }
-  });
 
-  document.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-    clickTheSides[1] = true;
+    if (e.button === 2) {
+      clickTheSides[1] = true;
+    }
 
     if (clickTheSides[0] && clickTheSides[1]) {
       resolve();
@@ -52,6 +54,10 @@ const thirdPromise = new Promise((resolve, reject) => {
 
 thirdPromise.then(() => {
   createNotification('success', 'Third promise was resolved');
+});
+
+thirdPromise.catch(() => {
+  createNotification('error', 'Third promise was rejected');
 });
 
 function createNotification(notification, text) {
