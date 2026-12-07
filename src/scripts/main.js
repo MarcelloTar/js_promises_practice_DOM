@@ -3,7 +3,7 @@
 const firstPromise = new Promise((resolve, reject) => {
   document.addEventListener('mousedown', (e) => {
     if (e.button === 0) {
-      resolve();
+      resolve('First promise was resolved');
     }
   });
 
@@ -12,13 +12,13 @@ const firstPromise = new Promise((resolve, reject) => {
   }, 3000);
 });
 
-firstPromise.then(() => {
-  createNotification('success', 'First promise was resolved');
-});
-
-firstPromise.catch(() => {
-  createNotification('error', 'First promise was rejected');
-});
+firstPromise
+  .then(() => {
+    createNotification('success', 'First promise was resolved');
+  })
+  .catch(() => {
+    createNotification('error', 'First promise was rejected');
+  });
 
 const secondPromise = new Promise((resolve) => {
   document.addEventListener('mousedown', (e) => {
@@ -26,13 +26,13 @@ const secondPromise = new Promise((resolve) => {
   });
 });
 
-secondPromise.then(() => {
-  createNotification('success', 'Second promise was resolved');
-});
-
-secondPromise.catch(() => {
-  createNotification('error', 'Second promise was rejected');
-});
+secondPromise
+  .then(() => {
+    createNotification('success', 'Second promise was resolved');
+  })
+  .catch(() => {
+    createNotification('error', 'Second promise was rejected');
+  });
 
 const thirdPromise = new Promise((resolve, reject) => {
   const clickTheSides = [false, false];
@@ -52,13 +52,13 @@ const thirdPromise = new Promise((resolve, reject) => {
   });
 });
 
-thirdPromise.then(() => {
-  createNotification('success', 'Third promise was resolved');
-});
-
-thirdPromise.catch(() => {
-  createNotification('error', 'Third promise was rejected');
-});
+thirdPromise
+  .then(() => {
+    createNotification('success', 'Third promise was resolved');
+  })
+  .catch(() => {
+    createNotification('error', 'Third promise was rejected');
+  });
 
 function createNotification(notification, text) {
   const div = document.createElement('div');
